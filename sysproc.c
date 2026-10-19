@@ -88,3 +88,8 @@ int sys_mysyscall(void)
 {
   return 1000;
 }
+
+int sys_syscount(void)
+{
+  return myproc()->syscall_count;
+}

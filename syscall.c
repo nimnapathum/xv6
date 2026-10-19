@@ -100,6 +100,7 @@ extern int sys_wait(void);
 extern int sys_write(void);
 extern int sys_uptime(void);
 extern int sys_mysyscall(void);
+extern int sys_syscount(void);
 
 static int (*syscalls[])(void) = {
     [SYS_fork] sys_fork,
@@ -123,6 +124,7 @@ static int (*syscalls[])(void) = {
     [SYS_link] sys_link,
     [SYS_mkdir] sys_mkdir,
     [SYS_close] sys_close,
+    [SYS_syscount] sys_syscount,
     [SYS_mysyscall] sys_mysyscall};
 
 void syscall(void)
@@ -131,8 +133,15 @@ void syscall(void)
   struct proc *curproc = myproc();
 
   num = curproc->tf->eax;
+
   if (num > 0 && num < NELEM(syscalls) && syscalls[num])
   {
+    // Count all valid system calls except syscount itself
+    if (num != SYS_syscount)
+    {
+      curproc->syscall_count++;
+    }
+
     curproc->tf->eax = syscalls[num]();
   }
   else
