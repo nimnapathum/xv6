@@ -93,3 +93,30 @@ int sys_syscount(void)
 {
   return myproc()->syscall_count;
 }
+
+// 1. Returns kernel start virtual address
+int sys_getkernelstartaddr(void)
+{
+  return KERNBASE;
+}
+
+// 2. Returns kernel end virtual address
+int sys_getkernelendaddr(void)
+{
+  return KERNBASE + PHYSTOP;
+}
+
+// 3. Creates an int variable and returns its virtual address
+int sys_getkernelvariaddr(void)
+{
+  static int kernel_var = 100; // Local kernel variable
+  return (int)&kernel_var;
+}
+
+// 4. Returns the address of sys_fork function
+int sys_getsyscalladdr(void)
+{
+  extern int sys_fork(void); // Function declaration
+  return (int)sys_fork;
+}
+

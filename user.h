@@ -25,6 +25,10 @@ int sleep(int);
 int uptime(void);
 int mysyscall(void);
 int syscount(void);
+int getkernelstartaddr(void);
+int getkernelendaddr(void);
+int getkernelvariaddr(void);
+int getsyscalladdr(void);
 
 // ulib.c
 int stat(const char *, struct stat *);

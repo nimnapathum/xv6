@@ -186,6 +186,7 @@ UPROGS=\
 	_zombie\
 	_myprog\
 	_helloWorld\
+	_memtest\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)
