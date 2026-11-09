@@ -120,3 +120,15 @@ int sys_getsyscalladdr(void)
   return (int)sys_fork;
 }
 
+int sys_setpriority(void)
+{
+  int priority;
+
+  if (argint(0, &priority) < 0)
+    return -1;
+
+  myproc()->priority = priority;
+
+  return 0;
+}
+

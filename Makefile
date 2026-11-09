@@ -187,6 +187,7 @@ UPROGS=\
 	_myprog\
 	_helloWorld\
 	_memtest\
+	_prioritytest\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)
