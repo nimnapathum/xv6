@@ -36,3 +36,6 @@ SYSCALL(getkernelendaddr)
 SYSCALL(getkernelvariaddr)
 SYSCALL(getsyscalladdr)
 SYSCALL(setpriority)
+SYSCALL(getinodesize)
+
+

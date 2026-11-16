@@ -188,6 +188,7 @@ UPROGS=\
 	_helloWorld\
 	_memtest\
 	_prioritytest\
+	_findinodesize\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)

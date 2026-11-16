@@ -27,6 +27,7 @@
 #define SYS_getkernelvariaddr 26
 #define SYS_getsyscalladdr 27
 #define SYS_setpriority 28
+#define SYS_getinodesize 29
 
 
 
