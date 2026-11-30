@@ -6,68 +6,64 @@
 #include "memlayout.h"
 #include "mmu.h"
 #include "proc.h"
+#include "ps.h"
 
-int
-sys_fork(void)
+int sys_fork(void)
 {
   return fork();
 }
 
-int
-sys_exit(void)
+int sys_exit(void)
 {
   exit();
-  return 0;  // not reached
+  return 0; // not reached
 }
 
-int
-sys_wait(void)
+int sys_wait(void)
 {
   return wait();
 }
 
-int
-sys_kill(void)
+int sys_kill(void)
 {
   int pid;
 
-  if(argint(0, &pid) < 0)
+  if (argint(0, &pid) < 0)
     return -1;
   return kill(pid);
 }
 
-int
-sys_getpid(void)
+int sys_getpid(void)
 {
   return myproc()->pid;
 }
 
-int
-sys_sbrk(void)
+int sys_sbrk(void)
 {
   int addr;
   int n;
 
-  if(argint(0, &n) < 0)
+  if (argint(0, &n) < 0)
     return -1;
   addr = myproc()->sz;
-  if(growproc(n) < 0)
+  if (growproc(n) < 0)
     return -1;
   return addr;
 }
 
-int
-sys_sleep(void)
+int sys_sleep(void)
 {
   int n;
   uint ticks0;
 
-  if(argint(0, &n) < 0)
+  if (argint(0, &n) < 0)
     return -1;
   acquire(&tickslock);
   ticks0 = ticks;
-  while(ticks - ticks0 < n){
-    if(myproc()->killed){
+  while (ticks - ticks0 < n)
+  {
+    if (myproc()->killed)
+    {
       release(&tickslock);
       return -1;
     }
@@ -79,8 +75,7 @@ sys_sleep(void)
 
 // return how many clock tick interrupts have occurred
 // since start.
-int
-sys_uptime(void)
+int sys_uptime(void)
 {
   uint xticks;
 
@@ -89,3 +84,70 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+int sys_mysyscall(void)
+{
+  return 1000;
+}
+
+int sys_syscount(void)
+{
+  return myproc()->syscall_count;
+}
+
+// 1. Returns kernel start virtual address
+int sys_getkernelstartaddr(void)
+{
+  return KERNBASE;
+}
+
+// 2. Returns kernel end virtual address
+int sys_getkernelendaddr(void)
+{
+  return KERNBASE + PHYSTOP;
+}
+
+// 3. Creates an int variable and returns its virtual address
+int sys_getkernelvariaddr(void)
+{
+  static int kernel_var = 100; // Local kernel variable
+  return (int)&kernel_var;
+}
+
+// 4. Returns the address of sys_fork function
+int sys_getsyscalladdr(void)
+{
+  extern int sys_fork(void); // Function declaration
+  return (int)sys_fork;
+}
+
+int sys_setpriority(void)
+{
+  int priority;
+
+  if (argint(0, &priority) < 0)
+    return -1;
+
+  myproc()->priority = priority;
+
+  return 0;
+}
+
+int sys_getprocs(void)
+{
+  int max;
+  struct procinfo *buffer;
+
+  if (argint(1, &max) < 0)
+    return -1;
+
+  if (max < 0 || max > NPROC)
+    return -1;
+
+  if (argptr(0, (void *)&buffer,
+             max * sizeof(struct procinfo)) < 0)
+    return -1;
+
+  return getprocs(buffer, max);
+}
+
