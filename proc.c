@@ -553,8 +553,10 @@ int getprocs(struct procinfo *buffer, int max)
 {
   struct proc *p;
   int count = 0;
+  int i;
+  int open_files;
 
-  if (max < 0)
+  if (max <= 0 || max > NPROC)
     return -1;
 
   acquire(&ptable.lock);
@@ -564,12 +566,38 @@ int getprocs(struct procinfo *buffer, int max)
        p++)
   {
 
+    // Skip unused process slots
     if (p->state == UNUSED)
       continue;
 
+    // Count open file descriptors
+    open_files = 0;
+
+    for (i = 0; i < NOFILE; i++)
+    {
+      if (p->ofile[i] != 0)
+        open_files++;
+    }
+
+    // Process ID
     buffer[count].pid = p->pid;
+
+    // Parent Process ID
+    if (p->parent != 0)
+      buffer[count].ppid = p->parent->pid;
+    else
+      buffer[count].ppid = 0;
+
+    // Process state
     buffer[count].state = p->state;
 
+    // Allocated memory size
+    buffer[count].memory = p->sz;
+
+    // Killed status
+    buffer[count].killed = p->killed;
+
+    // Process name
     safestrcpy(buffer[count].name,
                p->name,
                sizeof(buffer[count].name));
@@ -581,4 +609,3 @@ int getprocs(struct procinfo *buffer, int max)
 
   return count;
 }
-
