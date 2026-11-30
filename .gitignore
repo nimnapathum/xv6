@@ -14,3 +14,7 @@ kernel
 kernelmemfs
 mkfs
 .gdbinit
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.gitignore
+.vscode/settings.json
