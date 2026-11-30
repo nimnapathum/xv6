@@ -6,6 +6,7 @@
 #include "memlayout.h"
 #include "mmu.h"
 #include "proc.h"
+#include "ps.h"
 
 int sys_fork(void)
 {
@@ -130,5 +131,23 @@ int sys_setpriority(void)
   myproc()->priority = priority;
 
   return 0;
+}
+
+int sys_getprocs(void)
+{
+  int max;
+  struct procinfo *buffer;
+
+  if (argint(1, &max) < 0)
+    return -1;
+
+  if (max < 0 || max > NPROC)
+    return -1;
+
+  if (argptr(0, (void *)&buffer,
+             max * sizeof(struct procinfo)) < 0)
+    return -1;
+
+  return getprocs(buffer, max);
 }
 

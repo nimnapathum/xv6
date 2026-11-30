@@ -107,6 +107,7 @@ extern int sys_getkernelvariaddr(void);
 extern int sys_getsyscalladdr(void);
 extern int sys_setpriority(void);
 extern int sys_getinodesize(void);
+extern int sys_getprocs(void);
 
 static int (*syscalls[])(void) = {
     [SYS_fork] sys_fork,
@@ -137,6 +138,7 @@ static int (*syscalls[])(void) = {
     [SYS_getsyscalladdr] sys_getsyscalladdr,
     [SYS_setpriority] sys_setpriority,
     [SYS_getinodesize] sys_getinodesize,
+    [SYS_getprocs] sys_getprocs,
     [SYS_mysyscall] sys_mysyscall};
 
 void syscall(void)

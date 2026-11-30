@@ -30,7 +30,7 @@ int getkernelendaddr(void);
 int getkernelvariaddr(void);
 int getsyscalladdr(void);
 int setpriority(int);
-int getinodesize(char*);
+int getinodesize(char *);
 
 // ulib.c
 int stat(const char *, struct stat *);
@@ -45,3 +45,8 @@ void *memset(void *, int, uint);
 void *malloc(uint);
 void free(void *);
 int atoi(const char *);
+
+// ps.c
+struct procinfo;
+int getprocs(struct procinfo *, int);
+

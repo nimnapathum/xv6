@@ -6,6 +6,7 @@
 #include "x86.h"
 #include "proc.h"
 #include "spinlock.h"
+#include "ps.h"
 
 struct
 {
@@ -547,3 +548,37 @@ void procdump(void)
     cprintf("\n");
   }
 }
+
+int getprocs(struct procinfo *buffer, int max)
+{
+  struct proc *p;
+  int count = 0;
+
+  if (max < 0)
+    return -1;
+
+  acquire(&ptable.lock);
+
+  for (p = ptable.proc;
+       p < &ptable.proc[NPROC] && count < max;
+       p++)
+  {
+
+    if (p->state == UNUSED)
+      continue;
+
+    buffer[count].pid = p->pid;
+    buffer[count].state = p->state;
+
+    safestrcpy(buffer[count].name,
+               p->name,
+               sizeof(buffer[count].name));
+
+    count++;
+  }
+
+  release(&ptable.lock);
+
+  return count;
+}
+

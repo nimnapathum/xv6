@@ -28,6 +28,5 @@
 #define SYS_getsyscalladdr 27
 #define SYS_setpriority 28
 #define SYS_getinodesize 29
-
-
+#define SYS_getprocs 30
 
